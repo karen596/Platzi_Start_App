@@ -3,11 +3,15 @@ from . import views
 
 app_name = 'accounts'
 
-urlpatterns = [  
+urlpatterns = [
     # URLs de la API de autenticación
-    path('api/register/', views.register_api, name='api_register'),
-    path('api/login/', views.login_api, name='api_login'),
-    path('api/logout/', views.logout_api, name='api_logout'),
-    path('api/profile/', views.user_profile_api, name='api_profile'),
+    path('api/register/', views.register_view, name='api_register'),
     path('api/check-username/', views.check_username_api, name='api_check_username'),
+
+    # La corrección está aquí: el nombre debe ser 'login', no 'accounts:login'
+    path('login/', views.login_view, name='login'),
+    
+    path('register/', views.register_view, name='register'),
+    path('logout/', views.logout_view, name='logout'),
+    path('profile/', views.profile, name='profile'),
 ]

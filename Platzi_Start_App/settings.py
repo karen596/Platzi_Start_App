@@ -31,10 +31,13 @@ DATABASES = {
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'django-insecure-jesi(w&b6oy^y4v7cbvl-bcnqtej_^#amc5tgk0q$u=2n8f=ix'
 
-# SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["*"]
+# Y también una configuración más específica para ALLOWED_HOSTS:
+if DEBUG:
+    ALLOWED_HOSTS = ['*']  # Permite todos los hosts en desarrollo
+else:
+    ALLOWED_HOSTS = ['localhost', '127.0.0.1']  # Solo dominios específicos en producción
 
 
 # Application definitionpyt
@@ -46,6 +49,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'store',
     'accounts',
     'products',
     #Apps necesarias para Django REST Framework
@@ -62,6 +66,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
 
 PLATZI_API_BASE_URL = 'https://api.escuelajs.co/api/v1/'
 
@@ -136,10 +141,12 @@ CORS_ALLOW_HEADERS = [
 
 ROOT_URLCONF = 'Platzi_Start_App.urls'
 
+# settings.py
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'], # Agrega esta línea
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -156,9 +163,6 @@ WSGI_APPLICATION = 'Platzi_Start_App.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
-
-
-
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
@@ -179,12 +183,30 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
+LOGIN_URL = '/accounts/login/'
+LOGIN_REDIRECT_URL = 'products:product_list'
+LOGOUT_REDIRECT_URL = '/'
+
+
+
+
+# Configuración de mensajes de Django
+from django.contrib.messages import constants as messages
+
+MESSAGE_TAGS = {
+    messages.DEBUG: 'debug',
+    messages.INFO: 'info',
+    messages.SUCCESS: 'success',
+    messages.WARNING: 'warning',
+    messages.ERROR: 'error',
+}
+
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'es-es'  # Cambiado a español
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'America/Bogota'  # Zona horaria de Colombia
 
 USE_I18N = True
 
